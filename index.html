@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Dia da Mulher, Meu Amor 💚</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;1,300;1,400&family=Nunito:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <style>
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #F2FAF5;
+      --bg2:         #E2F2E8;
+      --green:       #2D7A4F;
+      --green-deep:  #1A4D32;
+      --green-mid:   #3D9962;
+      --green-pale:  #E6F5EC;
+      --green-soft:  #B8DEC8;
+      --mint:        #8ECBA8;
+      --lavender:    #D6EDE0;
+      --gold:        #B8903A;
+      --gold-light:  #E8D090;
+      --dark:        #0A2018;
+      --text:        #1A3D28;
+      --muted:       #5A8A6A;
+      --white:       #F8FFF9;
+      --border:      rgba(45,122,79,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ============================================
+       PARTÍCULAS
+    ============================================ */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      top: -30px;
+      opacity: 0;
+      animation: pFall linear infinite;
+      user-select: none;
+    }
+
+    @keyframes pFall {
+      0%   { opacity: 0;   transform: translateY(0) rotate(0deg); }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.2; }
+      100% { opacity: 0;   transform: translateY(108vh) rotate(400deg); }
+    }
+
+    /* ============================================
+       NAV
+    ============================================ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      padding: 1.1rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(242,250,245,0.93);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--green);
+      font-weight: 300;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.3s;
+      font-weight: 300;
+    }
+
+    .nav-links a:hover { color: var(--green); }
+
+    /* ============================================
+       HERO
+    ============================================ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 7rem 2rem 5rem;
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 30%, rgba(142,203,168,0.28) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 40% at 10% 80%, rgba(45,122,79,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 90% 70%, rgba(184,144,58,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* flores decorativas de canto */
+    .deco-flower {
+      position: absolute;
+      font-size: 2.5rem;
+      opacity: 0.32;
+      pointer-events: none;
+      animation: floatFlower 4s ease-in-out infinite;
+    }
+
+    .deco-flower:nth-child(1) { top: 6rem;  left: 3rem;  animation-delay: 0s;   font-size: 2.8rem; }
+    .deco-flower:nth-child(2) { top: 6rem;  right: 3rem; animation-delay: 1s;   font-size: 2rem; }
+    .deco-flower:nth-child(3) { bottom: 8rem; left: 5rem;  animation-delay: 2s;  font-size: 1.8rem; }
+    .deco-flower:nth-child(4) { bottom: 8rem; right: 5rem; animation-delay: 0.5s; font-size: 2.2rem; }
+
+    @keyframes floatFlower {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50%       { transform: translateY(-12px) rotate(5deg); }
+    }
+
+    .hero-eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      font-weight: 400;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.2s forwards;
+    }
+
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      width: 2rem; height: 1px;
+      background: var(--green-mid);
+      opacity: 0.4;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--dark);
+      margin-bottom: 0.6rem;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.4s forwards;
+    }
+
+    .hero-title em { font-style: italic; color: var(--green); display: block; }
+
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      color: var(--green-mid);
+      font-weight: 300;
+      margin-bottom: 3.5rem;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.6s forwards;
+    }
+
+    /* ============================================
+       POLAROID — mesma estrutura, cor verde
+    ============================================ */
+    .polaroid-stage {
+      position: relative;
+      width: 600px;
+      height: 300px;
+      margin: 0 auto 2.5rem;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeUp 1.2s ease 0.8s forwards;
+    }
+
+    .polaroid {
+      position: absolute;
+      background: var(--white);
+      border-radius: 1rem;
+      padding: 10px 10px 36px;
+      box-shadow: 0 12px 40px rgba(26,77,50,0.18), 0 2px 8px rgba(0,0,0,0.07);
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      border: 1px solid rgba(142,203,168,0.25);
+    }
+
+    .polaroid:hover {
+      box-shadow: 0 24px 60px rgba(26,77,50,0.28);
+      z-index: 10 !important;
+    }
+
+    .polaroid:nth-child(1) { width: 180px; top: 30px; left: 30px;  rotate: -6deg; z-index: 1; }
+    .polaroid:nth-child(2) { width: 200px; top: 10px; left: 50%; transform: translateX(-50%); rotate: 0deg; z-index: 3; }
+    .polaroid:nth-child(2):hover { transform: translateX(-50%) scale(1.04) !important; }
+    .polaroid:nth-child(3) { width: 180px; top: 30px; right: 30px; rotate:  6deg; z-index: 1; }
+
+    .polaroid-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      border-radius: 0.6rem;
+      overflow: hidden;
+      background: var(--lavender);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.5rem;
+      position: relative;
+    }
+
+    .polaroid-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: none;
+      position: absolute; inset: 0;
+      border-radius: 0.6rem;
+    }
+
+    .pol-ph-icon { font-size: 1.8rem; opacity: 0.3; }
+    .pol-ph-text { font-size: 0.6rem; color: var(--muted); opacity: 0.6; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .polaroid-label {
+      text-align: center;
+      padding-top: 8px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    .hero-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: var(--green-pale);
+      border: 1px solid var(--green-soft);
+      border-radius: 3rem;
+      padding: 0.55rem 1.4rem;
+      font-size: 0.72rem;
+      color: var(--green);
+      letter-spacing: 0.1em;
+      font-weight: 400;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.2s forwards;
+    }
+
+    /* ============================================
+       SOBRE
+    ============================================ */
+    .about {
+      padding: 7rem 2rem;
+      background: var(--white);
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .sec-tag {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .sec-tag-line     { width: 2.5rem; height: 1px; background: linear-gradient(to right, transparent, var(--green-mid)); }
+    .sec-tag-line.r   { background: linear-gradient(to left, transparent, var(--green-mid)); }
+    .sec-tag-text     { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--green-mid); font-weight: 400; }
+
+    .sec-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      color: var(--dark);
+      line-height: 1.2;
+      margin-bottom: 3.5rem;
+    }
+
+    .sec-title em { font-style: italic; color: var(--green); }
+
+    .about-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .about-card {
+      padding: 2rem 1.5rem;
+      border-radius: 1.2rem;
+      border: 1px solid var(--border);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .about-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(45,122,79,0.1); }
+    .about-card:nth-child(1) { background: var(--green-pale); }
+    .about-card:nth-child(2) { background: var(--lavender); }
+    .about-card:nth-child(3) { background: #FEFAF0; }
+    .about-card:nth-child(4) { background: #F0F7FA; }
+
+    .card-emoji { font-size: 2rem; margin-bottom: 0.8rem; display: block; }
+    .card-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--dark); margin-bottom: 0.4rem; }
+    .card-body  { font-size: 0.82rem; font-weight: 300; line-height: 1.8; color: var(--muted); }
+
+    /* ============================================
+       FRASES
+    ============================================ */
+    .quotes {
+      padding: 7rem 2rem;
+      background: var(--bg2);
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .quotes::before {
+      content: '♥';
+      position: absolute;
+      font-size: 55vw;
+      color: rgba(45,122,79,0.03);
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.2rem;
+      max-width: 960px;
+      margin: 2.5rem auto 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .quote-card {
+      background: var(--white);
+      border-radius: 1.5rem;
+      padding: 2.2rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 20px rgba(26,77,50,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .quote-card:hover { transform: translateY(-6px); box-shadow: 0 18px 44px rgba(45,122,79,0.12); }
+
+    .quote-card.feat {
+      background: linear-gradient(145deg, var(--green-deep), var(--green));
+      border-color: transparent;
+    }
+
+    .quote-card.feat .q-mark  { color: rgba(255,255,255,0.08); }
+    .quote-card.feat .q-body  { color: rgba(255,255,255,0.9); font-size: 1.15rem; }
+    .quote-card.feat .q-flower { color: var(--gold-light); }
+
+    .q-mark   { font-family: 'Playfair Display', serif; font-size: 5.5rem; line-height: 0.6; color: rgba(45,122,79,0.1); display: block; margin-bottom: 0.6rem; }
+    .q-body   { font-family: 'Playfair Display', serif; font-size: 1rem; font-style: italic; font-weight: 300; line-height: 1.9; color: var(--text); }
+    .q-flower { margin-top: 1.2rem; font-size: 1.3rem; display: block; }
+
+    /* ============================================
+       MENSAGEM
+    ============================================ */
+    .message {
+      padding: 8rem 2rem;
+      background: linear-gradient(160deg, var(--green-deep) 0%, #0D3020 60%, var(--green) 100%);
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .message::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .message::after {
+      content: '';
+      position: absolute;
+      top: -150px; right: -150px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(142,203,168,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .msg-inner { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
+
+    .msg-seal {
+      width: 60px; height: 60px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(142,203,168,0.3);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      margin: 0 auto 2rem;
+    }
+
+    .msg-eyebrow { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(142,203,168,0.5); font-weight: 300; margin-bottom: 1.5rem; }
+
+    .msg-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 2.5rem;
+    }
+
+    .msg-title em { font-style: italic; display: block; color: var(--gold-light); }
+
+    .msg-body {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 2.2;
+      color: rgba(255,255,255,0.65);
+      border-left: 3px solid rgba(142,203,168,0.3);
+      text-align: left;
+      padding-left: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .msg-sig { display: flex; align-items: center; justify-content: center; gap: 1.2rem; }
+    .sig-line { width: 2.5rem; height: 1px; background: rgba(142,203,168,0.4); }
+    .sig-name { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-style: italic; font-weight: 300; color: var(--gold-light); }
+
+    /* ============================================
+       FINALE
+    ============================================ */
+    .finale {
+      min-height: 45vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 5rem 2rem;
+      background: var(--bg2);
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .finale::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(61,153,98,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .finale-hearts { font-size: 2rem; letter-spacing: 0.6rem; display: block; margin-bottom: 1.5rem; position: relative; z-index: 1; animation: beat 2s ease-in-out infinite; }
+
+    @keyframes beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+    .finale-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 7vw, 7rem); font-weight: 300; font-style: italic; color: var(--green); line-height: 1; position: relative; z-index: 1; margin-bottom: 1rem; }
+    .finale-rule  { width: 5rem; height: 1px; background: linear-gradient(to right, transparent, var(--green-mid), transparent); margin: 0.5rem auto 1rem; position: relative; z-index: 1; }
+    .finale-sub   { font-size: 0.7rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); font-weight: 300; position: relative; z-index: 1; }
+
+    /* ============================================
+       FOOTER
+    ============================================ */
+    footer {
+      background: var(--dark);
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.18);
+      font-weight: 300;
+    }
+
+    .footer-logo { font-family: 'Playfair Display', serif; font-style: italic; color: rgba(142,203,168,0.4); font-size: 1.1rem; }
+
+    /* ============================================
+       LIGHTBOX
+    ============================================ */
+    .lightbox { display: none; position: fixed; inset: 0; background: rgba(10,32,24,0.97); z-index: 1000; align-items: center; justify-content: center; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 88vw; max-height: 85vh; object-fit: contain; border-radius: 0.5rem; }
+    .lb-close { position: absolute; top: 2rem; right: 2rem; font-size: 2rem; color: rgba(142,203,168,0.5); background: none; border: none; cursor: pointer; transition: color 0.2s; }
+    .lb-close:hover { color: var(--mint); }
+
+    /* ============================================
+       ANIMAÇÕES
+    ============================================ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.85s ease, transform 0.85s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ============================================
+       RESPONSIVO
+    ============================================ */
+    @media (max-width: 700px) {
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { display: none; }
+
+      .polaroid-stage { width: 320px; height: 200px; }
+      .polaroid:nth-child(1) { width: 110px; top: 20px; left: 5px; }
+      .polaroid:nth-child(2) { width: 125px; top: 5px; }
+      .polaroid:nth-child(3) { width: 110px; top: 20px; right: 5px; }
+
+      .about-cards { grid-template-columns: 1fr 1fr; }
+      .quotes-grid { grid-template-columns: 1fr; }
+      .quote-card.feat { grid-row: span 1; }
+      .message { padding: 5rem 1.5rem; }
+      .msg-body { padding-left: 1rem; }
+      footer { flex-direction: column; gap: 0.4rem; padding: 1.2rem; text-align: center; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="particles" id="pCanvas"></div>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lbClose">✕</button>
+    <img id="lbImg" src="" alt="">
+  </div>
+
+  <nav>
+    <div class="nav-logo">Para o meu amor 💚</div>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre você</a></li>
+      <li><a href="#frases">Frases</a></li>
+      <li><a href="#mensagem">Mensagem</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <div class="deco-flower">🌿</div>
+    <div class="deco-flower">🍃</div>
+    <div class="deco-flower">🌱</div>
+    <div class="deco-flower">🌾</div>
+
+    <div class="hero-eyebrow">8 de Março · Dia Internacional da Mulher</div>
+
+    <h1 class="hero-title">
+      Feliz Dia da Mulher,<br>
+      <em>Meu Amor</em>
+    </h1>
+
+    <p class="hero-subtitle">A mulher que faz o meu mundo mais bonito</p>
+
+    <!-- POLAROID 3 FOTOS -->
+    <div class="polaroid-stage">
+
+     <div class="polaroid" data-index="2" title="Clique para adicionar foto">
+  <div class="polaroid-img">
+    <img id="photo-2" src="img/1.jpeg" alt="" style="display:block">
+    <div id="ph-2" style="display:none">
+      <div class="pol-ph-icon">🌷</div>
+      <div class="pol-ph-text">Foto 03</div>
+    </div>
+  </div>
+  <div class="polaroid-label">Amo vc 💜</div>
+</div>
+
+     <div class="polaroid" data-index="2" title="Clique para adicionar foto">
+  <div class="polaroid-img">
+    <img id="photo-2" src="img/2.jpeg" alt="" style="display:block">
+    <div id="ph-2" style="display:none">
+      <div class="pol-ph-icon">🌷</div>
+      <div class="pol-ph-text">Foto 03</div>
+    </div>
+  </div>
+  <div class="polaroid-label">Eu e você para sempre 💜</div>
+</div>
+      <div class="polaroid" data-index="2" title="Clique para adicionar foto">
+  <div class="polaroid-img">
+    <img id="photo-2" src="img/3.jpeg" alt="" style="display:block">
+    <div id="ph-2" style="display:none">
+      <div class="pol-ph-icon">🌷</div>
+      <div class="pol-ph-text">Foto 03</div>
+    </div>
+  </div>
+  <div class="polaroid-label">para sempre 💜</div>
+</div>
+
+    </div>
+
+    <div class="hero-date">✦ &nbsp; 8 de Março de 2025</div>
+
+  </section>
+
+
+  <!-- SOBRE -->
+  <section class="about" id="sobre">
+    <div class="sec-tag reveal">
+      <span class="sec-tag-line"></span>
+      <span class="sec-tag-text">Quem é você</span>
+      <span class="sec-tag-line r"></span>
+    </div>
+    <h2 class="sec-title reveal">Tudo que me <em>apaixona em você</em></h2>
+    <div class="about-cards">
+      <div class="about-card reveal">
+        <span class="card-emoji">🌿</span>
+        <div class="card-title">Seu olhar</div>
+        <p class="card-body">Tem uma profundidade que me perdeu desde o primeiro dia e nunca mais me deixou ir embora.</p>
+      </div>
+      <div class="about-card reveal">
+        <span class="card-emoji">💚</span>
+        <div class="card-title">Seu carinho</div>
+        <p class="card-body">A forma como você cuida de quem ama é algo que aquece meu coração todos os dias.</p>
+      </div>
+      <div class="about-card reveal">
+        <span class="card-emoji">✨</span>
+        <div class="card-title">Sua leveza</div>
+        <p class="card-body">Você tem um jeito leve e único de estar no mundo que faz tudo ao redor ficar mais bonito.</p>
+      </div>
+      <div class="about-card reveal">
+        <span class="card-emoji">🌟</span>
+        <div class="card-title">Sua alma</div>
+        <p class="card-body">Conhecer você por dentro foi o presente mais bonito que a vida já me deu.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FRASES -->
+  <section class="quotes" id="frases">
+    <div class="sec-tag reveal">
+      <span class="sec-tag-line"></span>
+      <span class="sec-tag-text">Para você, meu amor</span>
+      <span class="sec-tag-line r"></span>
+    </div>
+    <h2 class="sec-title reveal">O que sinto por <em>você</em></h2>
+
+    <div class="quotes-grid">
+
+      <div class="quote-card feat reveal">
+        <span class="q-mark">"</span>
+        <p class="q-body">
+          Se eu pudesse escolher qualquer lugar do mundo para estar, 
+          escolheria o lugar onde você está. Porque onde você está, 
+          é onde eu me sinto em casa — completo, amado e feliz 
+          de um jeito que só você consegue me fazer sentir.
+        </p>
+        <span class="q-flower">💚</span>
+      </div>
+
+      <div class="quote-card reveal">
+        <span class="q-mark">"</span>
+        <p class="q-body">Cada dia ao seu lado é melhor do que o anterior. E eu não consigo imaginar nenhum dia sem você.</p>
+        <span class="q-flower">🌿</span>
+      </div>
+
+      <div class="quote-card reveal">
+        <span class="q-mark">"</span>
+        <p class="q-body">Você me ensinou que o amor de verdade não grita — ele simplesmente está lá, todos os dias, em cada gesto seu.</p>
+        <span class="q-flower">🍃</span>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- MENSAGEM -->
+  <section class="message" id="mensagem">
+    <div class="msg-inner">
+      <div class="msg-seal reveal">💌</div>
+      <div class="msg-eyebrow reveal">Uma mensagem do fundo do meu coração</div>
+      <h2 class="msg-title reveal">Para você,<br><em>meu amor</em></h2>
+      <p class="msg-body reveal">
+        Hoje é o dia de celebrar você — mas na verdade, todo dia que acordo
+        ao seu lado já é uma celebração pra mim. Você é a mulher que eu
+        escolho todos os dias, que me faz querer ser melhor, que transforma
+        qualquer momento simples em algo especial. Obrigado por existir,
+        por me amar e por fazer parte da minha vida. Te amo mais do que
+        as palavras conseguem expressar. Feliz Dia da Mulher, meu amor.
+      </p>
+      <div class="msg-sig reveal">
+        <div class="sig-line"></div>
+        <div class="sig-name">Seu amor 💚</div>
+        <div class="sig-line"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FINALE -->
+  <section class="finale">
+    <span class="finale-hearts reveal">💚 🌿 💚 🌿 💚</span>
+    <h2 class="finale-title reveal">Te amo</h2>
+    <div class="finale-rule reveal"></div>
+    <p class="finale-sub reveal">✦ Feliz Dia da Mulher — 8 de Março ✦</p>
+  </section>
+
+  <footer>
+    <span class="footer-logo">Para o meu amor 💚</span>
+    <span>Feito com ❤️ especialmente para você</span>
+    <span>8 · Março · 2025</span>
+  </footer>
+
+  <input type="file" id="fileInput" accept="image/*" style="display:none">
+
+  <script>
+
+    /* ---- PARTÍCULAS ---- */
+    const syms = ['✦','💚','🌿','◆','✧','·','⋆','♥','🍃'];
+    const pc   = document.getElementById('pCanvas');
+    for (let i = 0; i < 26; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.textContent = syms[Math.floor(Math.random() * syms.length)];
+      p.style.left              = Math.random() * 100 + 'vw';
+      p.style.fontSize          = (0.5 + Math.random() * 1.1) + 'rem';
+      p.style.animationDuration = (8 + Math.random() * 12) + 's';
+      p.style.animationDelay   = (Math.random() * 16) + 's';
+      p.style.color = ['#3D9962','#8ECBA8','#B8903A','rgba(26,77,50,0.4)'][Math.floor(Math.random()*4)];
+      pc.appendChild(p);
+    }
+
+    /* ---- UPLOAD ---- */
+    let curIdx    = null;
+    const fileInp = document.getElementById('fileInput');
+
+    document.querySelectorAll('[data-index]').forEach(el => {
+      el.addEventListener('click', () => {
+        const idx = parseInt(el.dataset.index);
+        const img = document.getElementById('photo-' + idx);
+        if (img && img.style.display === 'block' && img.src) {
+          openLb(img.src);
+        } else {
+          curIdx = idx;
+          fileInp.click();
+        }
+      });
+    });
+
+    fileInp.addEventListener('change', function () {
+      const file = this.files[0];
+      if (!file || curIdx === null) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = document.getElementById('photo-' + curIdx);
+        const ph  = document.getElementById('ph-' + curIdx);
+        if (img) { img.src = ev.target.result; img.style.display = 'block'; }
+        if (ph)  ph.style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+      this.value = '';
+    });
+
+    /* ---- LIGHTBOX ---- */
+    const lb    = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    function openLb(src) { lbImg.src = src; lb.classList.add('open'); }
+    document.getElementById('lbClose').addEventListener('click', () => lb.classList.remove('open'));
+    lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+
+    /* ---- SCROLL REVEAL ---- */
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 110);
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  </script>
+</body>
+</html>
